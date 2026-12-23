@@ -208,7 +208,8 @@ EASYHYBRID_HOME = os.path.dirname(easy_main_file)
 
 #.Adding GRAPHIC ENGINE LIB
 sys.path.append(os.path.join(EASYHYBRID_HOME,"src/graphics_engine/src"))
-sys.path.append(os.path.join(EASYHYBRID_HOME,"src/"))
+# . First on the path: other installed packages also provide a top-level "util".
+sys.path.insert(0, os.path.join(EASYHYBRID_HOME,"src"))
 
 
 from gui.main import MainWindow
